@@ -1,0 +1,200 @@
+{
+  "name": "hospital-operation-scheduler",
+  "version": "1.0.0",
+  "description": "A comprehensive web application for efficient scheduling and management of surgical operations and operating theaters",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -c-1",
+    "dev": "npx http-server -p 8000 -c-1 -o",
+    "build": "echo 'No build process required for vanilla JS app'",
+    "test": "echo 'Run tests manually or implement automated testing'",
+    "lint": "npx eslint js/**/*.js",
+    "format": "npx prettier --write \"**/*.{js,html,css,md}\"",
+    "deploy:firebase": "firebase deploy",
+    "deploy:netlify": "netlify deploy --prod",
+    "serve:prod": "npx http-server dist -p 8080",
+    "validate": "npx html-validate index.html && npm run lint",
+    "analyze": "npx bundlephobia",
+    "security": "echo 'Run security audit on dependencies'",
+    "docs": "echo 'Documentation available in README.md'",
+    "demo": "echo 'Load demo-data.js in browser console after authentication'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/hospital-operation-scheduler.git"
+  },
+  "keywords": [
+    "hospital",
+    "operation",
+    "scheduler",
+    "medical",
+    "healthcare",
+    "surgery",
+    "theater",
+    "firebase",
+    "webapp",
+    "scheduling",
+    "medical-records",
+    "healthcare-management"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://yourwebsite.com"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/hospital-operation-scheduler/issues"
+  },
+  "homepage": "https://github.com/yourusername/hospital-operation-scheduler#readme",
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "eslint-config-standard": "^17.1.0",
+    "prettier": "^3.0.3",
+    "html-validate": "^8.5.0",
+    "http-server": "^14.1.1",
+    "firebase-tools": "^12.7.0",
+    "netlify-cli": "^16.9.0"
+  },
+  "dependencies": {
+    "firebase": "^9.15.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "files": [
+    "index.html",
+    "styles/",
+    "js/",
+    "assets/",
+    "demo-data.js",
+    "README.md"
+  ],
+  "config": {
+    "port": 8000
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2021": true
+    },
+    "extends": [
+      "standard"
+    ],
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "globals": {
+      "firebase": "readonly",
+      "auth": "readonly",
+      "db": "readonly",
+      "storage": "readonly"
+    },
+    "rules": {
+      "no-console": "warn",
+      "no-unused-vars": "warn",
+      "prefer-const": "error",
+      "no-var": "error"
+    }
+  },
+  "prettier": {
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "printWidth": 100,
+    "bracketSpacing": true,
+    "arrowParens": "avoid"
+  },
+  "pwa": {
+    "name": "Hospital Operation Scheduler",
+    "short_name": "HospitalOT",
+    "description": "Efficient scheduling and management of surgical operations",
+    "theme_color": "#2563eb",
+    "background_color": "#ffffff",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "start_url": "/"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/yourusername"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Your Name",
+      "email": "your.email@example.com",
+      "role": "Lead Developer"
+    }
+  ],
+  "medical": {
+    "compliance": {
+      "hipaa": "Design considerations included",
+      "gdpr": "Privacy by design implemented",
+      "accessibility": "WCAG 2.1 AA compliance"
+    },
+    "features": {
+      "real_time_updates": true,
+      "offline_support": true,
+      "role_based_access": true,
+      "audit_logging": true,
+      "data_encryption": true,
+      "backup_recovery": true
+    },
+    "supported_roles": [
+      "admin",
+      "doctor",
+      "nurse",
+      "anesthesiologist"
+    ],
+    "modules": [
+      "authentication",
+      "scheduling",
+      "theater_management",
+      "resource_allocation",
+      "reporting",
+      "document_management"
+    ]
+  },
+  "deployment": {
+    "firebase": {
+      "hosting": true,
+      "functions": false,
+      "database": "firestore",
+      "storage": true,
+      "authentication": true
+    },
+    "environments": {
+      "development": "http://localhost:8000",
+      "staging": "https://hospital-scheduler-staging.web.app",
+      "production": "https://hospital-scheduler.web.app"
+    }
+  },
+  "performance": {
+    "targets": {
+      "lighthouse_score": ">= 90",
+      "first_contentful_paint": "< 2s",
+      "largest_contentful_paint": "< 3s",
+      "cumulative_layout_shift": "< 0.1"
+    }
+  },
+  "security": {
+    "content_security_policy": true,
+    "https_only": true,
+    "secure_headers": true,
+    "input_validation": true,
+    "xss_protection": true,
+    "csrf_protection": true
+  }
+}

@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User document only accessible by the user
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Operations readable by authenticated users; writes by admin/doctor
+    match /operations/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'doctor']);
+    }
+
+    // Theaters readable; write by admin
+    match /theaters/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    // Patients readable by authenticated; write by admin/doctor/nurse
+    match /patients/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','doctor','nurse']);
+    }
+
+    // Resources readable; write by admin
+    match /resources/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+  }
+}
